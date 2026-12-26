@@ -1,0 +1,16 @@
+[Unit]
+Description=V2Rexo update server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=v2rexo
+Group=v2rexo
+WorkingDirectory=/opt/v2rexo-server
+ExecStart=/opt/v2rexo-server/venv/bin/python /opt/v2rexo-server/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
